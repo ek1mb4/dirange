@@ -1,28 +1,25 @@
-
 # Virtual environments
+.venv/
 venv/
 env/
-dirange/
-.venv/
 
 # Python cache
 __pycache__/
 *.py[cod]
 
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# IDE settings
+# IDEs
 .idea/
 .vscode/
 
-# Operating system files
+# Environment variables
+.env
+.env.*
+
+# OS files
 .DS_Store
 Thumbs.db
 
-# Distribution files
+# Build artifacts
 dist/
 build/
 *.egg-info/
