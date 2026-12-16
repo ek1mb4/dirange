@@ -1,15 +1,11 @@
-
 # Dirange
 
-A Python utility for organising and managing files and directories on Windows.
+A small Python utility that organises a directory on Windows by moving files
+into category folders (Pictures, Music, Videos, Documents, Software, Compress)
+based on their extension. Sub-folders are moved to the category most of their
+files belong to; folders with a tie or no recognised files are left alone.
 
-## Features
-
-- Detect directories in the C: folder.
-- Remove unwanted website prefixes from directory names.
-- Rename directories automatically.
-- Check whether destination directories already exist.
-- Handle filesystem errors safely.
+Existing files are never overwritten, and a failing move does not stop the rest.
 
 ## Requirements
 
@@ -17,42 +13,34 @@ A Python utility for organising and managing files and directories on Windows.
 
 ## Installation
 
-Clone the repository:
-
-```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-```
-
-Navigate into the project:
-
-```bash
-cd REPOSITORY
-```
-
-Create a virtual environment:
-
-```bash
-py -m venv .venv
-```
-
-Activate it on Windows:
-
 ```powershell
+git clone <repository-url>
+cd dirange
+py -m venv .venv
 .\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
 ```
 
 ## Usage
 
-```bash
-python main.py
+```powershell
+dirange C:\path\to\folder --dry-run   # preview, changes nothing
+dirange C:\path\to\folder             # organise
+dirange                               # prompts for a path (q to quit)
+python -m dirange --help
 ```
 
+## Development
+
+```powershell
+pytest
+ruff check .
+```
+
+Layout: `src/dirange/` holds the package (`rules.py` category map,
+`organizer.py` planning and moving, `cli.py` entry point, `torrents.py`
+torrent-folder helper); tests are in `tests/`.
+
 ## License
 
-MIT
-
-
-## License
-
-Dirange is licensed under the MIT License.
-See the [LICENSE](LICENSE) file for details.
+MIT. See the [LICENSE](LICENSE) file for details.
